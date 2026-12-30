@@ -1,0 +1,9 @@
+dist/
+node_modules/
+*.tgz
+*.mp4
+*.webm
+*.log
+.DS_Store
+.env
+__pycache__/

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一周客流</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f9f5;color:#173b35;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{display:flex;flex-direction:column;gap:clamp(18px,4vh,32px);padding:clamp(18px,4vw,42px);min-height:100vh}
+header,nav,footer,.summary{display:flex;align-items:center;justify-content:space-between;gap:7px}
+h1{font-size:clamp(18px,3vw,27px);letter-spacing:.04em;margin:0;font-weight:650}
+nav{border-radius:24px;background:#eaece6;padding:4px;gap:0}
+button{font:inherit;color:inherit;cursor:pointer;outline-offset:2px;background:none;border:0}
+nav button{border-radius:24px;padding:6px 15px;font-size:13px}
+nav button[aria-pressed=true]{background:#164a41;color:#fff}
+strong{font:600 clamp(34px,6vw,56px)/1.1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin-right:9px}
+.summary{align-items:end;justify-content:start;color:#50756d;font-size:13px}
+.summary strong{color:#173b35}
+#peak{font-size:12px;color:#075844;border-radius:7px;background:#def1dc;margin-left:auto;padding:5px 10px}
+section{display:flex;align-items:stretch;gap:2.5%;height:clamp(185px,47vh,600px);position:relative;flex:1 0 47vh}
+section:before{content:"";position:absolute;inset:0 0 32px;pointer-events:none;background:repeating-linear-gradient(to top,#dfe6de 0px,#dfe6de 1px,transparent 1px,transparent 25%)}
+section button{padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;flex:1;position:relative;gap:7px;min-width:0}
+section i{display:block;width:100%;max-width:105px;background:#aed5bc;border-radius:8px 8px 0 0;transition:height .4s ease,background .25s}
+section b{font-weight:600;font-variant-numeric:tabular-nums}
+section button[aria-pressed=true] i{background:#167a62}
+section button:hover i{background:#feb353}
+section button:disabled{opacity:.22;cursor:default}
+section span{font-size:12px;color:#61776c;height:25px}
+footer{border-top:1px solid #dae3d9;padding-top:15px;color:#556f65;font-size:12px}
+#detail{font-weight:550;color:#164a41}
+@media(max-width:470px){nav button{padding:6px 9px;font-size:12px}section{gap:7px}section b{font-size:12px}#peak{font-size:11px}footer{flex-wrap:wrap}}
+</style>
+<main>
+  <header><h1>一周客流</h1><nav aria-label="日期范围">
+    <button aria-pressed="true">全周</button><button>工作日</button><button>周末</button>
+  </nav></header>
+  <div class="summary"><strong id="total">2,138</strong>人次<span id="peak">峰值 · 周六 486 人次</span></div>
+  <section aria-label="每天的客流量">
+    <button><b>205</b><i style="height:32%"></i><span>周一</span></button>
+    <button><b>174</b><i style="height:27%"></i><span>周二</span></button>
+    <button><b>258</b><i style="height:40%"></i><span>周三</span></button>
+    <button><b>242</b><i style="height:37%"></i><span>周四</span></button>
+    <button><b>329</b><i style="height:51%"></i><span>周五</span></button>
+    <button aria-pressed="true"><b>486</b><i style="height:75%"></i><span>周六</span></button>
+    <button><b>444</b><i style="height:69%"></i><span>周日</span></button>
+  </section>
+  <footer><span id="detail" aria-live="polite">周六占全周客流的 22.7%</span><span>示例数据 · 单位为人次</span></footer>
+</main>
+<script>
+const tabs = Array.from(document.querySelectorAll('nav button'))
+const bars = Array.from(document.querySelectorAll('section button'))
+const data = bars.map(el => Number(el.querySelector('b').textContent))
+function render(filter, choice) {
+  const included = data.map((n, i) => filter === 0 || (filter === 1 ? i < 5 : i >= 5) ? n : 0)
+  const total = included.reduce((a,b) => a + b, 0)
+  const max = Math.max(...included)
+  const day = i => bars[i].querySelector('span').textContent
+  const peak = included.indexOf(max)
+  const selected = choice ?? peak
+  document.getElementById('total').textContent = total.toLocaleString('en-US')
+  document.getElementById('peak').textContent = '峰值 · ' + day(peak) + ' ' + max + ' 人次'
+  document.getElementById('detail').textContent = day(selected) + '占' + tabs[filter].textContent + '客流的 ' + (included[selected] / total * 100).toFixed(1) + '%'
+  tabs.forEach((btn,i) => btn.setAttribute('aria-pressed', i === filter))
+  bars.forEach((btn,i) => {
+    btn.setAttribute('aria-pressed', i === selected)
+    btn.disabled = !included[i]
+    btn.querySelector('i').style.height = (data[i] / max * 66) + '%'
+    btn.onclick = () => render(filter,i)
+  })
+}
+tabs.forEach((btn,i) => btn.onclick = () => render(i))
+render(0)
+</script>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山谷日照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf2;color:#32322f;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column}
+figure{margin:0;position:relative;flex:1;min-height:235px;overflow:hidden;background:#e99871}
+svg{position:absolute;width:100%;height:100%;inset:0}
+header{position:absolute;inset:clamp(16px,4vw,42px) clamp(20px,4vw,52px) auto;display:flex;justify-content:space-between;align-items:start;color:#fff;text-shadow:0 1px 8px #69343728}
+h1{font-size:clamp(20px,3vw,34px);font-weight:550;margin:0;letter-spacing:.1em}
+header p{font-size:12px;letter-spacing:.18em;margin:3px 0}
+time{font-size:clamp(30px,5vw,64px);line-height:1.12;letter-spacing:-.04em;font-weight:450;font-variant-numeric:tabular-nums}
+footer{padding:17px clamp(22px,5vw,56px) 16px;display:flex;flex-direction:column;gap:8px}
+label,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+label{font-weight:600;font-size:13px}
+label span{font-weight:400;color:#907b68;font-size:12px}
+button{font:inherit;border:0;background:none;color:#735f50;cursor:pointer;padding:0;font-size:12px}
+button:hover{color:#bc4c27}
+input{width:100%;height:6px;appearance:none;border-radius:10px;cursor:pointer;margin:7px 0;background:linear-gradient(90deg,#182346,#ad6c80 22%,#f9bc83 30%,#86c8da 50%,#fac98d 68%,#df8065 78%,#182346)}
+input::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:100%;background:#fff;border:3px solid #734b38;box-shadow:0 1px 3px #67311442}
+</style>
+<main>
+  <figure>
+    <svg viewBox="0 0 900 410" preserveAspectRatio="xMidYMid slice" role="img" aria-label="太阳沿山谷移动，天空、山脉和湖面的颜色随时间改变">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop id="zenith" stop-color="#967398"/><stop id="middle" offset=".45" stop-color="#ed8767"/><stop id="horizon" offset="1" stop-color="#ffce84"/></linearGradient>
+        <linearGradient id="lake" x2="0" y2="1"><stop id="glint" stop-color="#ffaf72"/><stop id="water" offset="1" stop-color="#80547b"/></linearGradient>
+        <radialGradient id="glow"><stop stop-color="#fff7bc" stop-opacity=".85"/><stop offset="1" stop-color="#ffd481" stop-opacity="0"/></radialGradient>
+        <pattern id="stars" width="163" height="103" patternUnits="userSpaceOnUse" fill="#fff"><circle cx="14" cy="83" r="1"/><circle cx="127" cy="37" r="1.4"/><circle cx="71" cy="18" r=".8"/><circle cx="104" cy="68" r=".7"/></pattern>
+        <path id="fir" d="M0 0 -5 16 -2 15 -9 25 -4 23 -12 37 -6 35 -15 50 -2 48 -2 57 2 57 2 48 15 50 6 35 12 37 5 23 9 25 2 15 5 16Z"/>
+        <g id="grove"><use href="#fir"/><use href="#fir" transform="translate(15 14) scale(.75)"/><use href="#fir" transform="translate(29 6) scale(.9)"/><use href="#fir" transform="translate(44 21) scale(.65)"/></g>
+      </defs>
+      <rect width="900" height="290" fill="url(#sky)"/>
+      <rect id="night" width="900" height="260" fill="url(#stars)" opacity="0"/>
+      <g id="sun" transform="translate(605 183)"><circle r="155" fill="url(#glow)"/><circle r="40" fill="#fff2bb"/></g>
+      <g opacity=".3" fill="#fff0d3">
+        <path d="M60 138Q155 122 191 126T304 137L172 140Z M249 146l100-6 63 7Z M665 97Q717 80 836 93L772 99Z"/>
+        <path d="M362 181Q418 173 508 180T695 181Q557 191 362 181Z"/>
+      </g>
+      <path id="far" fill="#bf6963" d="M0 175 96 145 144 172 207 195 304 151 329 160 354 149 419 191 471 204 521 182 569 207 595 211 642 202 683 170 720 192 776 135 825 152 900 125V282H0Z"/>
+      <path id="ridge" fill="#8f4d60" d="M0 112 71 137 113 132 185 188 220 194 283 217 310 213 379 233 443 244 473 236 502 241 573 224 610 228 693 189 756 167 792 182 900 116V284H0Z"/>
+      <rect y="267" width="900" height="143" fill="url(#lake)"/>
+      <g id="reflection" transform="translate(605 267)" stroke="#ffedaa" opacity=".7" stroke-linecap="round" fill="none">
+        <path d="M-32 1h62m-44 5h36m-62 6h66m-48 7h59m-65 6h40m-24 8h62m-85 8h48m-28 13h59m-32 10h48m-74 12h43m-5 14h46m-83 22h57m-27 12h43" stroke-width="3"/>
+      </g>
+      <path id="bank" fill="#633d53" d="M0 182 81 204 150 224 192 225 240 251 327 258 417 273 245 280 107 291 0 313Z M900 188 830 213 812 216 739 249 676 257 610 266 653 272 769 281 900 286Z"/>
+      <path d="M202 301h126m42-8h74m45 30h90m51-28h186M129 348h177m255 26h86m-232-22h91" fill="none" stroke="#fff" opacity=".24"/>
+      <g id="pines" fill="#2b293e">
+        <path d="M0 287 69 301 129 318 170 317 219 341 322 356 382 381 462 397 536 410H0Z M900 299 805 329 754 334 698 368 640 372 542 410H900Z"/>
+        <use href="#grove" transform="translate(18 124) scale(3.45)"/><use href="#grove" transform="translate(141 249) scale(1.8)"/><use href="#grove" transform="translate(222 276) scale(1.56)"/><use href="#grove" transform="translate(296 318)"/><use href="#grove" transform="translate(350 344) scale(.77)"/>
+        <use href="#grove" transform="translate(889 168) scale(-2.95 2.95)"/><use href="#grove" transform="translate(788 225) scale(-2.45 2.45)"/><use href="#grove" transform="translate(706 279) scale(-1.85 1.85)"/><use href="#grove" transform="translate(636 340) scale(-.91 .91)"/>
+      </g>
+      <g id="birds" fill="none" stroke="#57364b" stroke-width="2" stroke-linecap="round"><path d="M393 111q7-1 11 6 3-7 12-7m-53 21q5-1 9 4 3-5 9-6m48-40q5 0 8 5 2-5 7-6"/></g>
+    </svg>
+    <header><div><h1>山谷日照</h1><p id="mood">暮色渐浓</p></div><time id="clock">17:00</time></header>
+  </figure>
+  <footer>
+    <label for="hour">拖动时间<span>昼夜变化示意图</span></label>
+    <input id="hour" type="range" min="0" max="24" value="17" step=".05">
+    <nav><button>00:00</button><button>06:00</button><button>12:00</button><button>18:00</button><button>24:00</button></nav>
+  </footer>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const palettes = [
+  [0, '0c1636 203862 6c7491 535e84 1b3157 414a71 2c385c 1d2945 0a1529'],
+  [5, '354372 91678d f79f77 e3a08c 585588 855472 594465 363454 171e37'],
+  [7, '758fba f4a880 ffeaaf f7ca98 88a2bb d28b80 966674 5b506a 282f45'],
+  [12,'298ec6 74cce3 ffe8b2 94d5d5 298699 809f9e 497b86 306269 133d44'],
+  [17,'967398 ed8767 ffce84 ffaf72 80547b bf6963 8f4d60 633d53 2b293e'],
+  [19,'3a386f af5c83 f99661 f39471 544377 99516a 663c62 403655 161e35'],
+  [21,'0c1636 203862 6c7491 535e84 1b3157 414a71 2c385c 1d2945 0a1529'],
+  [24,'0c1636 203862 6c7491 535e84 1b3157 414a71 2c385c 1d2945 0a1529']
+]
+function paint() {
+  const t = Number($('hour').value)
+  const n = Math.max(1,palettes.findIndex(p => p[0] >= t))
+  const [a,from] = palettes[n-1], [b,to] = palettes[n]
+  const f = (t-a)/(b-a)
+  const ids = ['zenith','middle','horizon','glint','water','far','ridge','bank','pines']
+  ids.forEach((id,i) => {
+    const rgb = s => s.split(' ')[i].match(/../g).map(c => parseInt(c,16))
+    const col = rgb(from).map((x,j) => Math.round(x+(rgb(to)[j]-x)*f))
+    $(id).setAttribute(i<5?'stop-color':'fill','rgb('+col+')')
+  })
+  const x = 450 + (t-12)*31, y = 230 - 154*Math.cos((t-12)*Math.PI/12)
+  $('sun').setAttribute('transform','translate('+x+' '+y+')')
+  $('reflection').setAttribute('transform','translate('+x+' 267)')
+  const light = Math.max(0,Math.min(1,(7-Math.abs(t-12))/1.6))
+  $('sun').style.opacity = $('birds').style.opacity = light
+  $('reflection').style.opacity = light*.7
+  $('night').style.opacity = 1-light
+  const minutes = Math.round(t*60)
+  $('clock').textContent = [Math.floor(minutes/60),minutes%60].map(x=>String(x).padStart(2,'0')).join(':')
+  $('mood').textContent = t<5||t>=20?'星光满谷':t<8?'晨曦初照':t<11?'山风渐暖':t<14?'日上中天':t<17?'午后晴光':'暮色渐浓'
+}
+$('hour').oninput=paint
+document.querySelectorAll('nav button').forEach((button,i) => button.onclick = () => { $('hour').value = 6*i; paint() })
+paint()
+</script>
+</html>

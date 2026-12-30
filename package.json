@@ -1,0 +1,34 @@
+{
+  "name": "dsh-visual-canvas",
+  "version": "1.0.0",
+  "description": "见微画布 · 在 DeepSeek Harness 对话中展示、调整并导出交互式 HTML 与 SVG。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "cordis.patch.yml", "icon.svg", "README.md", "LICENSE"],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-tool"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "node scripts/build.mjs"
+  },
+  "repository": "github:mi123567da/dsh-visual-canvas",
+  "homepage": "https://github.com/mi123567da/dsh-visual-canvas",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "html", "visualization", "svg"],
+  "license": "MIT"
+}

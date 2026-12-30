@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>波的叠加</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1929;color:#eff9ff;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{min-height:100vh;padding:clamp(18px,3.6vw,40px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,30px);background:radial-gradient(ellipse at 55% 10%,#18355780,transparent 78%)}
+header,.legend,.controls,label,.value,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{letter-spacing:.03em;font-size:clamp(19px,3.3vw,32px);line-height:1.35;margin:0 0 8px;font-weight:600}
+.legend{justify-content:flex-start;gap:18px;font-size:12px;color:#bacadd}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:15px;height:3px;background:var(--c);border-radius:3px}
+.value{color:#95a9c1;font-size:12px;flex-direction:column;align-items:flex-end;gap:0}
+strong{font:600 clamp(23px,4vw,36px)/1.3 ui-monospace,Consolas,monospace;letter-spacing:-.02em;color:#f3f8ff}
+strong small{font-size:60%;font-weight:400}
+figure{position:relative;display:flex;align-items:stretch;margin:0;gap:9px;height:clamp(175px,48vh,580px)}
+.scale{display:flex;flex-direction:column;align-items:end;justify-content:space-between;font:11px/1 ui-monospace,monospace;color:#88a0b7;margin:-5px 0;width:17px}
+svg{width:calc(100% - 26px);overflow:visible}
+.wave{fill:none;stroke-linecap:round;stroke-width:2.4;vector-effect:non-scaling-stroke}
+#sum{stroke-width:3.4;filter:drop-shadow(0 0 5px #a1d8ff5c)}
+.controls{gap:clamp(15px,4vw,50px)}
+.control{flex:1;min-width:0}
+label{font-size:13px;color:#bccfdf}
+output{font:600 15px Consolas,monospace;color:#f3f7ff}
+input{display:block;width:100%;background:#384b60;height:5px;border-radius:8px;margin:16px 0 9px;appearance:none;cursor:pointer;accent-color:#80e5d3}
+input::-webkit-slider-thumb{appearance:none;background:#f2fcff;box-shadow:0 0 0 4px #85eade25;width:15px;height:15px;border-radius:50%}
+button{color:#e7f5ff;border:1px solid #425366;background:#1f344b;font:inherit;padding:9px 15px;border-radius:30px;cursor:pointer;min-width:84px}
+button:hover{background:#2b435d}
+.row{font-size:12px;color:#9bb1c9;border-top:1px solid #2b3c50;padding:12px 0 0}
+#hint{color:#87e4d5}
+@media(max-width:500px){.legend{gap:10px;font-size:11px}main{padding:18px 16px;gap:18px}button{min-width:64px;padding:8px 6px;font-size:12px}.row{font-size:11px}figure{height:44vh}.controls{gap:14px}label{font-size:12px}label, .row{align-items:start;flex-direction:column}.value{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>两列波如何叠加？</h1>
+      <div class="legend">
+        <span><i style="--c:#50dfc7"></i>波 A</span>
+        <span><i style="--c:#ffae67"></i>波 B</span>
+        <span><i style="--c:#eff8ff"></i>合成波</span>
+      </div>
+    </div>
+    <div class="value">合成振幅<strong><span id="amplitude">1.41</span> <small>A</small></strong></div>
+  </header>
+  <figure>
+    <div class="scale"><span>2</span><span>1</span><span>0</span><span>−1</span><span>−2</span></div>
+    <svg viewBox="0 0 720 240" preserveAspectRatio="none" role="img" aria-label="两列同频正弦波与逐点相加的波形，横轴是位置，纵轴是以 A 为单位的位移">
+      <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#2b4259" stroke-width="1.2"/></pattern></defs>
+      <rect width="720" height="240" fill="url(#grid)" stroke="#273d53"/>
+      <path d="M0 120H720" stroke="#617791" stroke-dasharray="5 5"/>
+      <path id="a" class="wave" stroke="#50dfc7" d="M0 120C10 104.29 20 88.68 30 77.57C40 66.47 50 60 60 60C70 60 80 66.47 90 77.57C100 88.68 110 104.29 120 120C130 135.71 140 151.32 150 162.43C160 173.53 170 180 180 180C190 180 200 173.53 210 162.43C220 151.32 230 135.71 240 120C250 104.29 260 88.68 270 77.57C280 66.47 290 60 300 60C310 60 320 66.47 330 77.57C340 88.68 350 104.29 360 120C370 135.71 380 151.32 390 162.43C400 173.53 410 180 420 180C430 180 440 173.53 450 162.43C460 151.32 470 135.71 480 120C490 104.29 500 88.68 510 77.57C520 66.47 530 60 540 60C550 60 560 66.47 570 77.57C580 88.68 590 104.29 600 120C610 135.71 620 151.32 630 162.43C640 173.53 650 180 660 180C670 180 680 173.53 690 162.43C700 151.32 710 135.71 720 120"/>
+      <path id="b" class="wave" stroke="#ffae67" d="M0 60C10 60 20 66.47 30 77.57C40 88.68 50 104.29 60 120C70 135.71 80 151.32 90 162.43C100 173.53 110 180 120 180C130 180 140 173.53 150 162.43C160 151.32 170 135.71 180 120C190 104.29 200 88.68 210 77.57C220 66.47 230 60 240 60C250 60 260 66.47 270 77.57C280 88.68 290 104.29 300 120C310 135.71 320 151.32 330 162.43C340 173.53 350 180 360 180C370 180 380 173.53 390 162.43C400 151.32 410 135.71 420 120C430 104.29 440 88.68 450 77.57C460 66.47 470 60 480 60C490 60 500 66.47 510 77.57C520 88.68 530 104.29 540 120C550 135.71 560 151.32 570 162.43C580 173.53 590 180 600 180C610 180 620 173.53 630 162.43C640 151.32 650 135.71 660 120C670 104.29 680 88.68 690 77.57C700 66.47 710 60 720 60"/>
+      <path id="sum" class="wave" stroke="#eff8ff" d="M0 60C10 44.29 20 35.15 30 35.15C40 35.15 50 44.29 60 60C70 75.71 80 97.79 90 120C100 142.21 110 164.29 120 180C130 195.71 140 204.85 150 204.85C160 204.85 170 195.71 180 180C190 164.29 200 142.21 210 120C220 97.79 230 75.71 240 60C250 44.29 260 35.15 270 35.15C280 35.15 290 44.29 300 60C310 75.71 320 97.79 330 120C340 142.21 350 164.29 360 180C370 195.71 380 204.85 390 204.85C400 204.85 410 195.71 420 180C430 164.29 440 142.21 450 120C460 97.79 470 75.71 480 60C490 44.29 500 35.15 510 35.15C520 35.15 530 44.29 540 60C550 75.71 560 97.79 570 120C580 142.21 590 164.29 600 180C610 195.71 620 204.85 630 204.85C640 204.85 650 195.71 660 180C670 164.29 680 142.21 690 120C700 97.79 710 75.71 720 60"/>
+    </svg>
+  </figure>
+  <div class="controls">
+    <div class="control">
+      <label for="phase">相位差 <output id="degrees">90°</output></label>
+      <input type="range" id="phase" min="0" max="360" step="1" value="90">
+    </div>
+    <div class="control">
+      <label for="ratio">振幅比 B/A <output id="factor">1.00</output></label>
+      <input type="range" id="ratio" min="0" max="1" step=".01" value="1">
+    </div>
+    <button id="motion">▶ 播放</button>
+  </div>
+  <div class="row"><span id="hint">相位相差四分之一周期。</span><span>合成位移 = 波 A 位移 + 波 B 位移</span></div>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+let time = 0, last = 0, playing = false, frame = 0
+function draw() {
+  const deg = +byId('phase').value, shift = deg * Math.PI / 180
+  const r = +byId('ratio').value
+  const a = [], b = [], sum = []
+  for(let x = 0; x <= 720; x += 2) {
+    const t = x * Math.PI / 120 - time
+    const y = Math.sin(t), z = r * Math.sin(t + shift)
+    const point = v => (x ? 'L' : 'M') + x + ' ' + (120 - 60 * v).toFixed(2)
+    a.push(point(y)); b.push(point(z)); sum.push(point(y + z))
+  }
+  for (const [id, data] of [['a', a], ['b', b], ['sum', sum]]) byId(id).setAttribute('d', data.join(''))
+  const amp = Math.sqrt(Math.max(0, 1 + r * r + 2 * r * Math.cos(shift)))
+  byId('amplitude').textContent = amp.toFixed(2)
+  byId('degrees').textContent = deg + '°'
+  byId('factor').textContent = r.toFixed(2)
+  byId('hint').textContent = r === 0 ? '波 B 的振幅为零。' :
+    amp < .001 ? '等幅反相，完全抵消。' : deg % 360 === 0 ? '同相叠加，振幅最大。' :
+    deg === 180 ? '反相叠加，振幅最小。' : deg % 180 === 90 ? '相位相差四分之一周期。' :
+    (Math.cos(shift) > 0 ? '两列波互相加强。' : '两列波部分抵消。')
+}
+function tick(now) {
+  if (!playing) return
+  time += Math.min(50, now - last) / 460
+  last = now
+  draw()
+  frame = requestAnimationFrame(tick)
+}
+byId('motion').onclick = () => {
+  playing = !playing
+  byId('motion').textContent = playing ? 'Ⅱ 暂停' : '▶ 播放'
+  cancelAnimationFrame(frame)
+  if (playing) { last = performance.now(); frame = requestAnimationFrame(tick) }
+}
+byId('phase').oninput = byId('ratio').oninput = draw
+draw()
+</script>
+</body>
+</html>
